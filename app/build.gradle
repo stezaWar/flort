@@ -1,0 +1,17 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.flowbudget.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.flowbudget.app'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    // Постоянный ключ: обновления ставятся поверх без потери данных
+    signingConfigs { debug {
+        storeFile file('debug.p12'); storeType 'pkcs12'
+        storePassword 'android'; keyAlias 'key'; keyPassword 'android'
+    } }
+}
